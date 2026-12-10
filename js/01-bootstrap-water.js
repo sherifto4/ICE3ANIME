@@ -1,0 +1,1 @@
+window.WU={tm:{value:0}};/* v36.2: water uniforms defined before any map build (fixes TDZ crash on Port map) */

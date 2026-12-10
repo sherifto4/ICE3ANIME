@@ -1,0 +1,1 @@
+if(!window.THREE)showErr("تعذّر تحميل Three.js r128. احذف three.min.js القديم من المجلد أو اتصل بالإنترنت")
