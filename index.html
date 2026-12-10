@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Split project: original ICE3 v43 logic preserved in ordered JS files. -->
+<!-- ICE3 v43: v42 + Gun Game/KOTH off by default with clear status, no weapon wipe, viewmodel self-heal. | v42: v41 + end-screen fit, auto-fire fix, more ammo. | v41: v40 + ad-free hour (2 rewarded ads or coins). | v40: v39 + jump pads, medic stations, King of the Hill mode. | v39: v38 + weapon metal sky reflection. | v38: v37 + hit sparks by ammo, FPS log per map. | v37: v36.2 + records screen, FPS meter, ammo sounds. | v36.2: fixes WU TDZ crash (water uniforms created early). | v36.1: validates Three r128 (falls back to CDN if local file is wrong) + on-screen error box. | v36: v35 + 3 animated allies, burn effect, ammo HUD, fog gradient. | v35: v34 + ammo types, visible mag, Squad ally. | v34: v33.1 + cinematic grade, shadow bias, wave rewards, wave achievements, local leaderboard. | v33.1 OFFLINE-FIRST: loads local three.min.js first, CDN only as fallback. | v33: v32 + AI throttling, Gun Game, achievements, hemisphere light, PWA cache. | v32: v31 + low-end phone profile, wake lock, haptics, auto-pause, Hardcore modifier, accuracy stats. -->
+<!-- ICE3 v30: performance pass on v29 ULTRA (merged character/loot geometry, pooled shells/grenades/smoke, shader warm-up, HUD write caching). Gameplay, maps, weapons, saves unchanged. -->
+<html lang="ar" dir="rtl"><head>
+<script src="./js/01-bootstrap-water.js"></script>
+<script src="./js/02-error-handler.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#05080c"><meta name="screen-orientation" content="landscape">
+<title>VOXEL VANGUARD</title>
+<link rel="stylesheet" href="./css/style.css"><meta name="description" content="Voxel Vanguard - Battle, Loot, Survive"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head><body>
+<div id="ld">VOXEL VANGUARD<i></i></div><div id="er"></div><script src="./js/03-error-ui.js"></script>
+<canvas id="c"></canvas><div id="vg"></div>
+<div class="h" id="hp"><div id="hpf"></div></div>
+<canvas class="h" id="mm" width="110" height="110"></canvas>
+<div class="h" id="am"></div><div class="h" id="kl"></div><div class="h" id="fd"></div><div class="h" id="fps"></div>
+<div class="h" id="xh"></div><div class="h" id="hm"></div><div class="h" id="ms"></div>
+<div id="kc" class="h"><span class="ki">🎯</span><div><small id="kcl">إسقاطاتك</small><b id="kcn">0</b></div></div><div id="kf" class="h"></div><div id="edbar"><b id="ezm">➖</b><b id="ezl">100%</b><b id="ezp">➕</b><b id="ebs">حفظ</b><b id="ebr">إعادة تعيين</b><b id="ebc">إلغاء</b></div><div id="rot"><i>📱</i><span>أدر جهازك إلى الوضع الأفقي</span></div><div id="lootl"></div><div id="arm" class="h"></div><div id="bb" class="h"><i></i><span>👹 BOSS</span></div><div id="inv"></div><div id="bp"></div><div id="hud2"></div><div id="fl"></div><div id="di"></div><div id="scp"></div><div id="zn"></div><div id="zov"></div><div id="pz">⏸</div>
+<div id="pov"><h2>⏸ إيقاف مؤقت</h2><div><button class="go" id="prs">متابعة</button><button class="go" id="pst" style="margin-inline-start:8px;background:#fff3;color:#fff">الإعدادات</button><button class="go" id="pmn" style="margin-inline-start:8px;background:#fff3;color:#fff">القائمة</button></div></div>
+<div id="sup"><div id="supc"></div></div>
+<div id="jb"><div id="jk"></div></div>
+<div class="btn" id="bf">🔥</div><div class="btn" id="bj">⤒</div><div class="btn" id="br">🔄</div><div class="btn" id="ba">🎯</div><div class="btn sb" id="bw">🔫</div><div class="btn sb" id="bc">⬇</div><div id="gear">⚙</div><div class="btn" id="bg">💣</div><div class="btn" id="bs">✨</div><div class="btn sb" id="bt">🔄</div><div class="btn" id="bf2">🔥</div><div class="btn sb" id="bq">◀</div><div class="btn sb" id="be">▶</div><div id="set" class="ov" style="display:none;z-index:50"><div style="width:min(92vw,520px);max-height:92vh;overflow:auto;background:#101822;border-radius:12px;padding:14px"><h3 style="margin:0 0 8px">الإعدادات</h3><label class="r">حساسية TPP (شخص ثالث)<input type="range" id="s1" min=".4" max="2" step=".05"></label><label class="r">حساسية FPP (شخص أول)<input type="range" id="s5" min=".4" max="2" step=".05"></label><label class="r">حساسية التصويب (ADS)<input type="range" id="s2" min=".3" max="1.5" step=".05"></label><label class="r">زاوية الرؤية FOV<input type="range" id="s3" min="60" max="100" step="1"></label><label class="r">مسافة كاميرا TPS<input type="range" id="s4" min="2" max="5" step=".1"></label><div class="r">لون الدم<span id="bl"></span></div><div class="r">لون نقطة التصويب</div><div id="xcs"></div><div class="r">نمط نقطة التصويب</div><div id="xss"></div><div class="r">لون الإصابة</div><div id="hcs"></div><button class="go" id="tv" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="tsh" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="tq" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="tmu" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="tlg" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><div style="margin:8px 4px"><label style="font-size:13px;opacity:.85">🌍 Seed — اتركه فارغًا لأرض عشوائية كل جولة</label><input id="sdIn" maxlength="12" inputmode="numeric" style="width:100%;box-sizing:border-box;padding:8px;margin-top:4px;border-radius:8px;border:0;background:#1d2a3a;color:#fff;font-size:14px" placeholder="Seed"></div><button class="go" id="taa" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="tau" style="margin:6px 4px;padding:8px 14px;font-size:14px"></button><button class="go" id="sm" style="margin:6px 4px;padding:8px 14px;font-size:14px">القائمة الرئيسية</button><button class="go" id="sc" style="margin:6px 4px;padding:8px 14px;font-size:14px">رجوع</button></div></div><div class="btn sb" id="bv">👁</div><div class="btn sb" id="bx">🎚</div><div class="btn sb" id="bi">🎒</div><div class="btn sb" id="bh">💊</div>
+<div class="ov" id="menu" style="padding:0;overflow:hidden;background:linear-gradient(180deg,#05080ccc,#0000 28%,#0000 55%,#05080ce6)">
+<div id="hLeft"><div id="mapCard"><span>اختر الخريطة</span><div id="mapThumb"></div></div><button class="go" id="go">ابدأ</button></div>
+<div id="hStat"></div><div id="tip"></div><div id="xpw"><div id="xpl"></div><div id="xpb"><i></i></div></div><div id="chSw"><button id="chL">›</button><div id="chN"></div><button id="chR">‹</button></div><div id="mmk"><div id="mmt"></div><div id="mmb"><i></i></div><small>سيبدأ خلال لحظات...</small></div>
+<div id="pick"><div id="pkp"><h3>اختر الخريطة والنمط</h3><div id="pkT"></div><hr><div id="pkM"></div><hr><div id="pkD"></div><button id="pkX">تم</button></div></div>
+<div id="nameBox"><div><h3>أهلًا بك في Voxel Vanguard</h3><p>اكتب اسمك مرة واحدة فقط ليُحفظ تقدّمك</p><input id="nmIn" maxlength="14" placeholder="اسم اللاعب" autocomplete="off"><div id="nmErr"></div><button id="nmOk">حفظ وابدأ</button></div></div><div id="legacy" style="display:none"><div id="maps"></div><div id="modes"></div><div id="diffs"></div></div></div>
+<div class="ov" id="dead" style="display:none"><h1 id="dt" style="font-size:44px;letter-spacing:2px">انتهت الجولة</h1><p id="ds"></p><div><button class="go" id="rs">العب مرة أخرى</button><button class="go" id="bm" style="margin-inline-start:8px;background:#fff3;color:#fff">القائمة</button></div></div>
+<script src="three.min.js"></script><script src="./js/04-three-fallback-cdn1.js"></script><script src="./js/05-three-fallback-cdn2.js"></script><script src="./js/06-three-load-check.js"></script>
+<script src="./js/07-game-core.js"></script>
+<script src="./js/08-v17-systems.js"></script><script src="./js/09-v22-game-feel.js"></script><script src="./js/10-v23-enemy-fire.js"></script><script src="./js/11-v26-hud.js"></script>\n<!-- ICE3 v29 ULTRA PATCH: additive upgrade; original v28 assets and systems retained -->
+
+<script id="ice3-v29-ultra" src="./js/12-v29-ultra.js"></script>
+<script src="./js/13-v31-terrain.js"></script>
+<script id="ice3-v32" src="./js/14-v32.js"></script>
+<script id="ice3-v33" src="./js/15-v33.js"></script>
+<script id="ice3-v34" src="./js/16-v34.js"></script>
+<script id="ice3-v36" src="./js/17-v35-v36.js"></script>
+<script id="ice3-v37" src="./js/18-v37.js"></script>
+<script id="ice3-v38" src="./js/19-v38.js"></script>
+<script id="ice3-v39" src="./js/20-v39.js"></script>
+<script id="ice3-v40" src="./js/21-v40.js"></script>
+<script id="ice3-v41" src="./js/22-v41.js"></script>
+<script id="ice3-v42" src="./js/23-v42.js"></script>
+<script id="ice3-v43" src="./js/24-v43.js"></script>
+</body></html>
